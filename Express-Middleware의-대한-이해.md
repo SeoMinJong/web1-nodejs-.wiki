@@ -5,19 +5,22 @@ req객체, res객체를 가지고 있고 어플리케이션의 요청과 응답 
 여러 경로에서 사용되는 기능을 미리 정의하여 코드의 복잡성을 줄이며 순차적으로 실행됨에 따라 필요한 작업을 수행시킬 수 있다.
 
 #Middleware 구조
-
-`const logger = (req, res, next) => {
+```
+const logger = (req, res, next) => {
   console.log(`Request ${req.path}`);
   next();`
-};`
+};
+```
  
-`const auth = (req, res, next) => {
+```
+const auth = (req, res, next) => {
   if (!isAdmin(req)) {
     next(new Error("Not Authorized"));
     return;
   }
   next();
-};`
+};
+```
 
 미들웨어 함수의 구조로 req, res, next 인자를 구성하면 미들웨어가 작성된다.
 req, res 객체를 통한 HTTP의 요청과 응답을 완료하게 되면 next를 통한 다음 미들웨어로 넘어가게 된다.
@@ -27,15 +30,15 @@ Application-level middleware, Router-level middleware, Error-handling middleware
 ## Application-level middleware
 app.use(), app.METHOD() 함수를 이용해 app 오브젝트의 인스턴스를 작성하고 미들웨어를 어플레케이션 영역에서 지정한 경로대로 처리 가능하게 한다.
 
-
-`app.use('/user/:id', function(req, res, next) {
+```
+app.use('/user/:id', function(req, res, next) {
   console.log('Request URL:', req.originalUrl);
   next();
 }, function (req, res, next) {
   console.log('Request Type:', req.method);
   next();
-});`
-
+});
+```
 
 이와 같이 인수인 함수를 여러개를 넣어 순차적인 미들웨어 실행도 가능하다.
 
@@ -49,12 +52,14 @@ ex) /template -> /template /html, /template/list, /template/... 등 template로 
 ## Third-party middleware
 외부에서 개발된 미들웨어를 사용하는 기능을 수행하고, npm install을 통해 미리 작성된 미들웨어를 설치하여 사용할 수 있다.
 
-`$ npm install cookie-parser
+```
+$ npm install cookie-parser
 var express = require('express');
 var app = express();
 var cookieParser = require('cookie-parser');
 
-app.use(cookieParser());`
+app.use(cookieParser());
+```
 
 
 출처 : https://lakelouise.tistory.com/211
